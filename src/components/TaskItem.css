@@ -1,0 +1,66 @@
+.task-item {
+  list-style: none;
+  border-bottom: 1px solid var(--border);
+}
+
+.task-item:last-child {
+  border-bottom: none;
+}
+
+.task-item__main {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 0.85rem;
+  padding: 0.9rem 1rem;
+  cursor: pointer;
+  transition: background-color 0.15s ease;
+}
+
+.task-item__main:hover,
+.task-item__main:focus-visible {
+  background: color-mix(in srgb, var(--accent) 6%, var(--surface));
+  outline: none;
+}
+
+.task-item--pending {
+  opacity: 0.65;
+  pointer-events: none;
+}
+
+.task-item__check {
+  display: flex;
+  align-items: center;
+  cursor: pointer;
+}
+
+.task-item__check input {
+  width: 1.15rem;
+  height: 1.15rem;
+  accent-color: var(--accent);
+  cursor: pointer;
+}
+
+.task-item__title {
+  font-size: 0.98rem;
+  line-height: 1.4;
+  word-break: break-word;
+  color: var(--text);
+}
+
+.task-item--completed .task-item__title {
+  text-decoration: line-through;
+  color: var(--text-muted);
+}
+
+@media (max-width: 480px) {
+  .task-item__main {
+    gap: 0.65rem;
+    padding: 0.85rem 0.75rem;
+  }
+
+  .task-item__main .btn {
+    padding: 0.4rem 0.55rem;
+    font-size: 0.8rem;
+  }
+}
